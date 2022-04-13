@@ -17,10 +17,11 @@ Main difference with FAST3D is that lighting or texture coordinates are not comp
 
 Related GBI macros:
 
-gSPVertex macro has the very same function than in Fast3D.
+gSPVertex macro is the very same function than in Fast3D.
 
-gSPVertex(Gfx *gdl, Vtx *v, u32 n, u32 v0)
-gsSPVertex(         Vtx *v, u32 n, u32 v0)
+    gSPVertex(Gfx *gdl, Vtx *v, u32 n, u32 v0)
+
+    gsSPVertex(         Vtx *v, u32 n, u32 v0)
 
 pkt
     the display list pointer. 
@@ -31,23 +32,7 @@ n
 v0
     Starting index in vertex buffer where vertices are to be stored (0~31)
 
-However gSPVertex is an emulation of the Fast3D GBI macro. It is actually composed of two commands, one G_MOVEMEM command, in order to retrieve from RDRAM the data from RDRAM and one G_VTX, in order to perform the computation as explained above.
-
-gSPVertex(pkt, v, n, v0)		
-{											
-  Gfx *_g = (Gfx *)(pkt);                   
-											
-	_g->words.w0 = _SHIFTL(**G_MOVEMEM**, 24, 8) | _SHIFTL(D_SCRATCH, 12, 12) | _SHIFTL(((n*0x08)-1), 0, 12);	
-                                            
-	_g->words.w1 = (unsigned int)(v);   	
-};											
-{											
-  Gfx *_g = (Gfx *)(pkt);                	
-											
-	_g->words.w0 = _SHIFTL(**G_VTX**, 24, 8) | _SHIFTL((0x00), 16, 8)	| _SHIFTL(D_SCRATCH, 0, 16);									\
-                                          	\
-	_g->words.w1 = _SHIFTL((n), 16, 16) | _SHIFTL(((INPUTBUFFER) + ((v0) * 0x28)), 0, 16); 											
-}											
+However gSPVertex is actually an emulation of the Fast3D GBI macro. It is actually composed of two commands, one G_MOVEMEM command, in order to retrieve from RDRAM the data from RDRAM and one G_VTX, in order to perform the computation as explained above.
 
 New macros were defined when it comes to load the vertices or compute vertexes.
 
