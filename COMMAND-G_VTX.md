@@ -33,7 +33,7 @@ v0
 
 However gSPVertex is an emulation of the Fast3D GBI macro. It is actually composed of two commands, one G_MOVEMEM command, in order to retrieve from RDRAM the data from RDRAM and one G_VTX, in order to perform the computation as explained above.
 
-# define gSPVertex(pkt, v, n, v0)		
+gSPVertex(pkt, v, n, v0)		
 {											
   Gfx *_g = (Gfx *)(pkt);                   
 											
